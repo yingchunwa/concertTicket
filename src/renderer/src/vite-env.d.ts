@@ -8,11 +8,15 @@ interface DashboardPayload {
   intents: PurchaseIntent[];
 }
 
-interface Window {
-  concertTicket: {
-    version: string;
-    getDashboard: () => Promise<DashboardPayload>;
-    previewQueue: () => Promise<Candidate[]>;
-    startFixtureRun: () => Promise<RunSessionSnapshot>;
-  };
+declare global {
+  interface Window {
+    concertTicket: {
+      version: string;
+      getDashboard: () => Promise<DashboardPayload>;
+      previewQueue: () => Promise<Candidate[]>;
+      startFixtureRun: () => Promise<RunSessionSnapshot>;
+    };
+  }
 }
+
+export {};

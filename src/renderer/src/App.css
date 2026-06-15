@@ -9,14 +9,38 @@ body {
   margin: 0;
 }
 
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #1f6feb;
+  border-radius: 6px;
+  background: #1f6feb;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+input {
+  border: 1px solid #ccd4e0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  width: 100%;
+}
+
 .app-shell {
   min-height: 100vh;
-  padding: 32px;
+  padding: 28px;
   box-sizing: border-box;
 }
 
 .app-header {
-  max-width: 760px;
+  max-width: 820px;
+  margin-bottom: 24px;
 }
 
 .eyebrow {
@@ -28,11 +52,105 @@ body {
 }
 
 h1 {
-  margin: 0 0 12px;
+  margin-bottom: 12px;
   font-size: 34px;
   line-height: 1.15;
 }
 
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 18px;
+}
+
 p {
   line-height: 1.55;
+}
+
+.workspace-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  border: 1px solid #dde3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.panel-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.event-row,
+.candidate-list li {
+  align-items: center;
+  border-top: 1px solid #edf1f6;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr auto;
+  padding: 12px 0;
+}
+
+.event-row p {
+  margin-bottom: 0;
+  color: #5d6b82;
+}
+
+.event-row div:last-child {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+
+.intent-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.intent-grid label {
+  color: #42526b;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.candidate-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.candidate-list li {
+  grid-template-columns: 36px 1fr 1fr 80px 90px;
+}
+
+.console-box {
+  border-radius: 6px;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 14px;
+}
+
+.console-box p {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .workspace-grid,
+  .intent-grid {
+    grid-template-columns: 1fr;
+  }
 }
