@@ -10,6 +10,12 @@ export default defineConfig({
     plugins: [externalizeDepsPlugin()],
   },
   renderer: {
+    root: '.',
+    build: {
+      rollupOptions: {
+        input: resolve('index.html'),
+      },
+    },
     resolve: {
       alias: {
         '@renderer': resolve('src/renderer/src'),

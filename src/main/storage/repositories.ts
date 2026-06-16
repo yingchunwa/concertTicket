@@ -38,3 +38,29 @@ export function createRepositories(db: AppDatabase) {
     runSessions: createJsonRepository<RunSessionSnapshot>(db, 'run_sessions'),
   };
 }
+
+function createMemoryRepository<T extends EntityWithId>(): JsonRepository<T> {
+  const rows = new Map<string, T>();
+
+  return {
+    save(entity) {
+      rows.set(entity.id, structuredClone(entity));
+    },
+    list() {
+      return Array.from(rows.values()).map((entity) => structuredClone(entity));
+    },
+    get(id) {
+      const entity = rows.get(id);
+      return entity ? structuredClone(entity) : undefined;
+    },
+  };
+}
+
+export function createMemoryRepositories() {
+  return {
+    artists: createMemoryRepository<Artist>(),
+    events: createMemoryRepository<ConcertEvent>(),
+    intents: createMemoryRepository<PurchaseIntent>(),
+    runSessions: createMemoryRepository<RunSessionSnapshot>(),
+  };
+}

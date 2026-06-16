@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createDatabase } from './database';
-import { createRepositories } from './repositories';
+import { createMemoryRepositories, createRepositories } from './repositories';
 import { sampleArtist, sampleConcertEvent, samplePurchaseIntent } from '../../shared/sampleData';
 
 describe('repositories', () => {
@@ -25,5 +25,17 @@ describe('repositories', () => {
     expect(repositories.intents.list()).toEqual([samplePurchaseIntent]);
 
     db.close();
+  });
+
+  it('saves and reads entities with the in-memory fallback repositories', () => {
+    const repositories = createMemoryRepositories();
+
+    repositories.artists.save(sampleArtist);
+    repositories.events.save(sampleConcertEvent);
+    repositories.intents.save(samplePurchaseIntent);
+
+    expect(repositories.artists.list()).toEqual([sampleArtist]);
+    expect(repositories.events.list()).toEqual([sampleConcertEvent]);
+    expect(repositories.intents.list()).toEqual([samplePurchaseIntent]);
   });
 });
