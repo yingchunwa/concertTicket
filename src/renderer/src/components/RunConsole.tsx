@@ -3,7 +3,6 @@ import type { RunSessionSnapshot } from '../../../shared/types';
 
 interface RunConsoleProps {
   snapshot?: RunSessionSnapshot;
-  onStart: () => void;
 }
 
 const statusLabels: Record<RunSessionSnapshot['status'] | 'idle', string> = {
@@ -26,7 +25,7 @@ const checkpointLabels: Record<RunSessionSnapshot['checkpoint']['type'], string>
   'manual-intervention': '需要人工接管',
 };
 
-export function RunConsole({ snapshot, onStart }: RunConsoleProps): ReactElement {
+export function RunConsole({ snapshot }: RunConsoleProps): ReactElement {
   const status = snapshot?.status ?? 'idle';
   const checkpoint = snapshot?.checkpoint.type ?? 'idle';
 
@@ -34,14 +33,17 @@ export function RunConsole({ snapshot, onStart }: RunConsoleProps): ReactElement
     <section className="panel">
       <div className="panel-heading">
         <h2>运行控制台</h2>
-        <button type="button" onClick={onStart}>
-          启动模拟流程
-        </button>
       </div>
       <div className="console-box">
+        {snapshot?.selectedOption ? (
+          <p>
+            当前选择：{snapshot.selectedOption.city} / {snapshot.selectedOption.sessionLabel} /{' '}
+            {snapshot.selectedOption.ticketTierLabel}
+          </p>
+        ) : null}
         <p>状态：{statusLabels[status]}</p>
         <p>人工节点：{checkpointLabels[checkpoint]}</p>
-        <p>{snapshot?.checkpoint.message ?? '尚未开始运行。'}</p>
+        <p>{snapshot?.checkpoint.message ?? '请先在演出选项中选择一个场次，选择后会自动开始准备购票。'}</p>
       </div>
     </section>
   );

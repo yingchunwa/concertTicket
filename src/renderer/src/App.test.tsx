@@ -1,9 +1,25 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { vi } from 'vitest';
 import { App } from './App';
 import { sampleConcertEvent, sampleConcertEvents, samplePurchaseIntent } from '../../shared/sampleData';
+import type { RunSessionSnapshot, TicketOptionSelection } from '../../shared/types';
+
+let startFixtureRunMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
+  startFixtureRunMock = vi.fn(async (selection?: TicketOptionSelection): Promise<RunSessionSnapshot> => ({
+    id: 'run-1',
+    eventId: selection?.eventId ?? sampleConcertEvent.id,
+    intentId: samplePurchaseIntent.id,
+    status: 'paused',
+    selectedOption: selection,
+    checkpoint: { type: 'final-submit', message: `已打开购票页面，正在准备${selection?.sessionLabel}。` },
+    attemptedCandidateIds: selection ? [selection.eventId] : [],
+    createdAt: '2026-06-15T10:00:00.000Z',
+    updatedAt: '2026-06-15T10:00:00.000Z',
+  }));
+
   window.concertTicket = {
     version: '0.1.0',
     async getDashboard() {
@@ -16,18 +32,7 @@ beforeEach(() => {
     async previewQueue() {
       return [];
     },
-    async startFixtureRun() {
-      return {
-        id: 'run-1',
-        eventId: sampleConcertEvent.id,
-        intentId: samplePurchaseIntent.id,
-        status: 'paused',
-        checkpoint: { type: 'final-submit', message: '已到达最终提交前，请你手动确认订单。' },
-        attemptedCandidateIds: [],
-        createdAt: '2026-06-15T10:00:00.000Z',
-        updatedAt: '2026-06-15T10:00:00.000Z',
-      };
-    },
+    startFixtureRun: startFixtureRunMock as unknown as Window['concertTicket']['startFixtureRun'],
   };
 });
 
@@ -44,8 +49,9 @@ describe('App', () => {
     expect(screen.queryByText('票档优先级')).not.toBeInTheDocument();
     expect(screen.queryByText('预算范围')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '预览候选队列' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '启动模拟流程' })).not.toBeInTheDocument();
     expect(screen.getByText('运行控制台')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '启动模拟流程' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: '选择并开始' })).toHaveLength(4);
 
     expect(screen.queryByText('杭州 5月15日场')).not.toBeInTheDocument();
     expect(screen.getByText('太原 7月4日场')).toBeInTheDocument();
@@ -60,5 +66,28 @@ describe('App', () => {
 
     const pageText = document.body.textContent ?? '';
     expect(pageText.indexOf('太原 7月4日场')).toBeLessThan(pageText.indexOf('成都 7月19日场'));
+  });
+
+  it('starts the purchase flow with the selected event option', async () => {
+    render(<App />);
+
+    const chengduCell = await screen.findByText('成都 7月19日场');
+    const chengduRow = chengduCell.closest('tr');
+
+    expect(chengduRow).not.toBeNull();
+    fireEvent.click(within(chengduRow as HTMLElement).getByRole('button', { name: '选择并开始' }));
+
+    await waitFor(() => {
+      expect(startFixtureRunMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          city: '成都',
+          sessionLabel: '成都 7月19日场',
+          ticketTierLabel: '490-1690 元',
+          ticketUrl: 'https://detail.damai.cn/item.htm?id=1023079779711',
+        }),
+      );
+    });
+
+    expect(await screen.findByText('已打开购票页面，正在准备成都 7月19日场。')).toBeInTheDocument();
   });
 });

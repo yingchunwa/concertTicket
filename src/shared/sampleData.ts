@@ -58,7 +58,7 @@ export const jolinPleasureOfficialSeedEvent: ConcertEvent = {
   date: '2026-05-15',
   saleTime: '2026-06-16T17:31:00+08:00',
   platform: 'damai',
-  ticketUrl: 'https://detail.damai.cn/item.htm?id=1023079779711',
+  ticketUrl: 'https://www.jolincai.com/tour?cookie=true',
   sessions: [
     {
       id: 'session-hangzhou-2026-05-15',
@@ -106,6 +106,7 @@ export const jolinPleasureOfficialSeedEvent: ConcertEvent = {
       date: '2026-07-19',
       city: '成都',
       venue: '东安湖体育公园主体育场',
+      ticketUrl: 'https://detail.damai.cn/item.htm?id=1023079779711',
       ticketTiers: [{ ...platformStatusTier, id: 'tier-chengdu-0719-range', label: '490-1690 元' }],
     },
     {
@@ -114,6 +115,7 @@ export const jolinPleasureOfficialSeedEvent: ConcertEvent = {
       date: '2026-07-20',
       city: '成都',
       venue: '东安湖体育公园主体育场',
+      ticketUrl: 'https://detail.damai.cn/item.htm?id=1023079779711',
       ticketTiers: [{ ...platformStatusTier, id: 'tier-chengdu-0720-range', label: '490-1690 元' }],
     },
   ],

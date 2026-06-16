@@ -172,6 +172,14 @@ p {
   vertical-align: top;
 }
 
+.option-row-selected {
+  background: #eff6ff;
+}
+
+.table-action {
+  white-space: nowrap;
+}
+
 .option-table td span {
   color: #5d6b82;
   display: block;

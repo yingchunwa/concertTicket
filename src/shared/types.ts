@@ -36,6 +36,7 @@ export interface TicketSession {
   date: string;
   city: string;
   venue?: string;
+  ticketUrl?: string;
   ticketTiers: TicketTier[];
 }
 
@@ -87,6 +88,20 @@ export interface Candidate {
   rank: number;
 }
 
+export interface TicketOptionSelection {
+  id: string;
+  eventId: string;
+  sessionId: string;
+  sessionLabel: string;
+  city: string;
+  venue: string;
+  date: string;
+  platform: PlatformId;
+  ticketTierId: string;
+  ticketTierLabel: string;
+  ticketUrl: string;
+}
+
 export interface HumanCheckpoint {
   type: CheckpointType;
   message: string;
@@ -98,6 +113,7 @@ export interface RunSessionSnapshot {
   intentId: string;
   status: 'idle' | 'running' | 'paused' | 'complete' | 'failed';
   currentCandidate?: Candidate;
+  selectedOption?: TicketOptionSelection;
   checkpoint: HumanCheckpoint;
   attemptedCandidateIds: string[];
   createdAt: string;

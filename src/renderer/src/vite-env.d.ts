@@ -1,6 +1,13 @@
 /// <reference types="vite/client" />
 
-import type { Artist, Candidate, ConcertEvent, PurchaseIntent, RunSessionSnapshot } from '../../shared/types';
+import type {
+  Artist,
+  Candidate,
+  ConcertEvent,
+  PurchaseIntent,
+  RunSessionSnapshot,
+  TicketOptionSelection,
+} from '../../shared/types';
 
 interface DashboardPayload {
   artists: Artist[];
@@ -14,7 +21,7 @@ declare global {
       version: string;
       getDashboard: () => Promise<DashboardPayload>;
       previewQueue: () => Promise<Candidate[]>;
-      startFixtureRun: () => Promise<RunSessionSnapshot>;
+      startFixtureRun: (selection?: TicketOptionSelection) => Promise<RunSessionSnapshot>;
     };
   }
 }

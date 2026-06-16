@@ -1,20 +1,27 @@
 import type { ReactElement } from 'react';
-import type { ConcertEvent, PlatformId } from '../../../shared/types';
+import type { ConcertEvent, PlatformId, TicketOptionSelection } from '../../../shared/types';
 
 interface EventOptionsProps {
   events: ConcertEvent[];
+  selectedOptionId?: string;
+  onStartOption: (selection: TicketOptionSelection) => void;
 }
 
-interface EventOption {
+interface EventOption extends TicketOptionSelection {
   id: string;
+  eventId: string;
+  sessionId: string;
   artistName: string;
   city: string;
   venue: string;
+  date: string;
   sessionLabel: string;
   performanceDate: string;
   saleTime: string;
   platform: PlatformId;
+  ticketTierId: string;
   ticketTierLabel: string;
+  ticketUrl: string;
   price: number;
   priceLabel: string;
   statusText: string;
@@ -52,14 +59,19 @@ export function buildEventOptions(events: ConcertEvent[]): EventOption[] {
         .flatMap((session) =>
           session.ticketTiers.map((tier) => ({
             id: `${event.id}-${session.id}-${tier.id}`,
+            eventId: event.id,
+            sessionId: session.id,
             artistName: event.artistNames[0] ?? '',
             city: session.city,
             venue: session.venue ?? event.venue,
+            date: session.date,
             sessionLabel: session.label,
             performanceDate: session.date,
             saleTime: event.saleTime,
             platform: event.platform,
+            ticketTierId: tier.id,
             ticketTierLabel: tier.label,
+            ticketUrl: session.ticketUrl ?? event.ticketUrl,
             price: tier.price,
             priceLabel: tier.price > 0 ? `${tier.price} 元` : tier.label,
             statusText: '平台实时为准',
@@ -77,7 +89,7 @@ export function buildEventOptions(events: ConcertEvent[]): EventOption[] {
     });
 }
 
-export function EventOptions({ events }: EventOptionsProps): ReactElement {
+export function EventOptions({ events, selectedOptionId, onStartOption }: EventOptionsProps): ReactElement {
   const options = buildEventOptions(events);
 
   return (
@@ -100,11 +112,12 @@ export function EventOptions({ events }: EventOptionsProps): ReactElement {
                 <th>场次</th>
                 <th>票价/票档</th>
                 <th>状态</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody>
               {options.map((option) => (
-                <tr key={option.id}>
+                <tr className={selectedOptionId === option.id ? 'option-row-selected' : undefined} key={option.id}>
                   <td>{formatDate(option.performanceDate)}</td>
                   <td>{formatDateTime(option.saleTime)}</td>
                   <td>
@@ -114,6 +127,11 @@ export function EventOptions({ events }: EventOptionsProps): ReactElement {
                   <td>{option.sessionLabel}</td>
                   <td>{option.priceLabel}</td>
                   <td>{option.statusText}</td>
+                  <td>
+                    <button className="table-action" type="button" onClick={() => onStartOption(option)}>
+                      选择并开始
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
