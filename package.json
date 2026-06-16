@@ -1,7 +1,8 @@
 {
   "name": "concert-ticket-assistant",
   "version": "0.1.0",
-  "description": "Windows desktop assistant for concert ticket tracking and purchase intent execution.",
+  "description": "用于演唱会跟踪和购票策略执行的 Windows 桌面助手。",
+  "productName": "演唱会购票助手",
   "type": "module",
   "main": "out/main/index.js",
   "scripts": {

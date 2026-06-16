@@ -25,13 +25,13 @@ export function createDamaiFixtureAdapter(initialEvent: ConcertEvent): PlatformA
       if (!this.canAttempt(candidate)) {
         return {
           type: 'failed',
-          message: `Damai fixture cannot attempt ${candidate.ticketTierLabel}.`,
+          message: `大麦模拟适配器无法尝试 ${candidate.ticketTierLabel} 票档。`,
         };
       }
 
       return {
         type: 'final-submit',
-        message: `Candidate ${candidate.sessionLabel} ${candidate.ticketTierLabel} is ready for user final submit.`,
+        message: `候选项 ${candidate.sessionLabel} ${candidate.ticketTierLabel} 已准备好，请你手动确认订单。`,
       };
     },
     async advanceUntilHumanRequired(checkpoint: HumanCheckpoint) {

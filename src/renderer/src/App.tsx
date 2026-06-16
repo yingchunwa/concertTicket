@@ -22,9 +22,9 @@ export function App(): ReactElement {
   return (
     <main className="app-shell">
       <section className="app-header">
-        <p className="eyebrow">Concert Ticket Assistant</p>
-        <h1>Ticket strategy workspace</h1>
-        <p>Prepare the acceptable ticket range before sale time, then execute the queue quickly with human checkpoints.</p>
+        <p className="eyebrow">演唱会购票助手</p>
+        <h1>购票策略工作台</h1>
+        <p>提前配置可接受的城市、场次、票档和预算，开票时按候选队列快速执行，并在关键节点交给你手动确认。</p>
       </section>
 
       <div className="workspace-grid">

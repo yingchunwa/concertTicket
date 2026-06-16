@@ -22,7 +22,7 @@ beforeEach(() => {
         eventId: sampleConcertEvent.id,
         intentId: samplePurchaseIntent.id,
         status: 'paused',
-        checkpoint: { type: 'final-submit', message: 'Ready for user final submit.' },
+        checkpoint: { type: 'final-submit', message: '已到达最终提交前，请你手动确认订单。' },
         attemptedCandidateIds: [],
         createdAt: '2026-06-15T10:00:00.000Z',
         updatedAt: '2026-06-15T10:00:00.000Z',
@@ -32,14 +32,16 @@ beforeEach(() => {
 });
 
 describe('App', () => {
-  it('renders the dashboard and intent workspace', async () => {
+  it('renders the dashboard and intent workspace in Chinese', async () => {
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByText('Shanghai Stadium')).toBeInTheDocument();
+      expect(screen.getByText('上海体育场')).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Purchase intent')).toBeInTheDocument();
-    expect(screen.getByText('Run console')).toBeInTheDocument();
+    expect(screen.getByText('购票意图')).toBeInTheDocument();
+    expect(screen.getByText('运行控制台')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '预览候选队列' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '启动模拟流程' })).toBeInTheDocument();
   });
 });

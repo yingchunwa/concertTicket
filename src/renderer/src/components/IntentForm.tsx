@@ -9,24 +9,24 @@ export function IntentForm({ intent }: IntentFormProps): ReactElement {
   return (
     <section className="panel">
       <div className="panel-heading">
-        <h2>Purchase intent</h2>
-        <span>{intent?.platform ?? 'damai'}</span>
+        <h2>购票意图</h2>
+        <span>{intent?.platform === 'damai' ? '大麦' : (intent?.platform ?? '大麦')}</span>
       </div>
       <div className="intent-grid">
         <label>
-          Cities
+          城市优先级
           <input readOnly value={intent?.cityPriority.join(' > ') ?? ''} />
         </label>
         <label>
-          Ticket tiers
+          票档优先级
           <input readOnly value={intent?.ticketTierPriority.join(' > ') ?? ''} />
         </label>
         <label>
-          Budget
+          预算范围
           <input readOnly value={intent ? `${intent.budget.min}-${intent.budget.max}` : ''} />
         </label>
         <label>
-          Quantity
+          张数
           <input readOnly value={intent?.quantity ?? ''} />
         </label>
       </div>

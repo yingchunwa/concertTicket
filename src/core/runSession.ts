@@ -59,7 +59,7 @@ export function createRunSession(options: RunSessionOptions) {
 
       return snapshot('failed', undefined, {
         type: 'failed',
-        message: 'No configured candidate could be attempted.',
+        message: '没有可尝试的候选购票组合。',
       });
     },
   };

@@ -6,7 +6,7 @@ describe('buildCandidateQueue', () => {
     const queue = buildCandidateQueue(sampleConcertEvent, samplePurchaseIntent);
 
     expect(queue.map((candidate) => candidate.ticketTierLabel)).toEqual(['980', '780', '980', '780']);
-    expect(queue.map((candidate) => candidate.city)).toEqual(['Shanghai', 'Shanghai', 'Hangzhou', 'Hangzhou']);
+    expect(queue.map((candidate) => candidate.city)).toEqual(['上海', '上海', '杭州', '杭州']);
     expect(queue.map((candidate) => candidate.rank)).toEqual([1, 2, 3, 4]);
   });
 

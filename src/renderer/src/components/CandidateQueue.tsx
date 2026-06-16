@@ -10,9 +10,9 @@ export function CandidateQueue({ candidates, onPreview }: CandidateQueueProps): 
   return (
     <section className="panel">
       <div className="panel-heading">
-        <h2>Candidate queue</h2>
+        <h2>候选队列</h2>
         <button type="button" onClick={onPreview}>
-          Preview
+          预览候选队列
         </button>
       </div>
       <ol className="candidate-list">
@@ -22,7 +22,7 @@ export function CandidateQueue({ candidates, onPreview }: CandidateQueueProps): 
             <strong>{candidate.city}</strong>
             <span>{candidate.sessionLabel}</span>
             <span>{candidate.ticketTierLabel}</span>
-            <span>{candidate.quantity} tickets</span>
+            <span>{candidate.quantity} 张</span>
           </li>
         ))}
       </ol>

@@ -9,8 +9,8 @@ export function Dashboard({ events }: DashboardProps): ReactElement {
   return (
     <section className="panel">
       <div className="panel-heading">
-        <h2>Dashboard</h2>
-        <span>{events.length} watched event</span>
+        <h2>演出看板</h2>
+        <span>{events.length} 场已关注演出</span>
       </div>
       {events.map((event) => (
         <article className="event-row" key={event.id}>
@@ -20,7 +20,7 @@ export function Dashboard({ events }: DashboardProps): ReactElement {
           </div>
           <div>
             <span>{event.city}</span>
-            <span>{new Date(event.saleTime).toLocaleString()}</span>
+            <span>{new Date(event.saleTime).toLocaleString('zh-CN')}</span>
           </div>
         </article>
       ))}

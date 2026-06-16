@@ -4,6 +4,7 @@ import { registerIpcHandlers } from './ipc';
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
+    title: '演唱会购票助手',
     width: 1180,
     height: 780,
     minWidth: 980,
