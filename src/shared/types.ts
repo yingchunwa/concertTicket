@@ -35,6 +35,7 @@ export interface TicketSession {
   label: string;
   date: string;
   city: string;
+  venue?: string;
   ticketTiers: TicketTier[];
 }
 

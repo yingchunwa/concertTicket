@@ -14,6 +14,16 @@ input {
   font: inherit;
 }
 
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: left;
+}
+
 button {
   border: 1px solid #1f6feb;
   border-radius: 6px;
@@ -120,12 +130,47 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.search-field,
 .intent-grid label {
   color: #42526b;
   display: grid;
   gap: 6px;
   font-size: 13px;
   font-weight: 700;
+}
+
+.search-hint,
+.empty-state {
+  color: #5d6b82;
+  margin-bottom: 0;
+}
+
+.panel-wide {
+  grid-column: 1 / -1;
+}
+
+.option-table-wrap {
+  overflow-x: auto;
+}
+
+.option-table th {
+  border-bottom: 1px solid #dde3ec;
+  color: #42526b;
+  font-size: 13px;
+  padding: 10px 8px;
+}
+
+.option-table td {
+  border-bottom: 1px solid #edf1f6;
+  padding: 12px 8px;
+  vertical-align: top;
+}
+
+.option-table td span {
+  color: #5d6b82;
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
 }
 
 .candidate-list {

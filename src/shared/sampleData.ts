@@ -22,6 +22,7 @@ export const sampleConcertEvent: ConcertEvent = {
       label: '上海 周六场',
       date: '2026-08-22',
       city: '上海',
+      venue: '上海体育场',
       ticketTiers: [
         { id: 'tier-980', label: '980', price: 980, available: true, remainingQuantity: 8 },
         { id: 'tier-780', label: '780', price: 780, available: true, remainingQuantity: 12 },
@@ -33,6 +34,7 @@ export const sampleConcertEvent: ConcertEvent = {
       label: '杭州 周六场',
       date: '2026-08-29',
       city: '杭州',
+      venue: '杭州奥体中心体育场',
       ticketTiers: [
         { id: 'tier-980-hz', label: '980', price: 980, available: true, remainingQuantity: 4 },
         { id: 'tier-780-hz', label: '780', price: 780, available: true, remainingQuantity: 10 },

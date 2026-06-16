@@ -38,4 +38,4 @@ npm run dev
 
 Node 测试会使用 `better-sqlite3` 验证 SQLite 仓储层。
 
-在 Electron 开发环境里，如果 `better-sqlite3` 是按本机 Node ABI 编译的，而不是按 Electron ABI 编译的，桌面端运行时可能无法加载 SQLite 原生模块。遇到这种情况时，MVP 会记录警告并自动降级为内存仓储，保证应用仍然可以启动，并演示看板、候选队列预览和模拟运行流程。
+在 Electron 开发环境里，如果 `better-sqlite3` 是按本机 Node ABI 编译的，而不是按 Electron ABI 编译的，桌面端运行时可能无法加载 SQLite 原生模块。遇到这种情况时，MVP 会记录警告并自动降级为内存仓储，保证应用仍然可以启动，并演示看板、艺人查询、演出选项列表和模拟运行流程。
