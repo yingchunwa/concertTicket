@@ -1,4 +1,4 @@
-import { sampleConcertEvent, samplePurchaseIntent } from './sampleData';
+import { sampleConcertEvent, sampleConcertEvents, samplePurchaseIntent } from './sampleData';
 
 describe('sample data', () => {
   it('uses Damai and a Jolin Tsai artist keyword', () => {
@@ -18,5 +18,26 @@ describe('sample data', () => {
     expect(sampleConcertEvent.venue).toBe('上海体育场');
     expect(sampleConcertEvent.sessions[0].label).toBe('上海 周六场');
     expect(samplePurchaseIntent.cityPriority).toEqual(['上海', '杭州', '南京']);
+  });
+
+  it('includes official-seed July Chengdu tour dates for the artist search UI', () => {
+    const sessions = sampleConcertEvents.flatMap((event) => event.sessions);
+
+    expect(sessions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          city: '成都',
+          date: '2026-07-19',
+          label: '成都 7月19日场',
+          venue: '东安湖体育公园主体育场',
+        }),
+        expect.objectContaining({
+          city: '成都',
+          date: '2026-07-20',
+          label: '成都 7月20日场',
+          venue: '东安湖体育公园主体育场',
+        }),
+      ]),
+    );
   });
 });

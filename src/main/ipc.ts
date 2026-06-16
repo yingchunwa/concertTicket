@@ -4,7 +4,7 @@ import { createDamaiFixtureAdapter } from '../adapters/damai/DamaiAdapter';
 import { damaiFixtureEvent } from '../adapters/damai/damaiFixtureState';
 import { createRunSession } from '../core/runSession';
 import { buildCandidateQueue } from '../core/ruleEngine';
-import { sampleArtist, sampleConcertEvent, samplePurchaseIntent } from '../shared/sampleData';
+import { sampleArtist, sampleConcertEvent, sampleConcertEvents, samplePurchaseIntent } from '../shared/sampleData';
 import { createMemoryRepositories, createRepositories } from './storage/repositories';
 
 type Repositories = ReturnType<typeof createRepositories>;
@@ -23,7 +23,7 @@ async function createAppRepositories(): Promise<Repositories> {
 export function registerIpcHandlers(): void {
   const repositoriesPromise = createAppRepositories().then((repositories) => {
     repositories.artists.save(sampleArtist);
-    repositories.events.save(sampleConcertEvent);
+    sampleConcertEvents.forEach((event) => repositories.events.save(event));
     repositories.intents.save(samplePurchaseIntent);
     return repositories;
   });

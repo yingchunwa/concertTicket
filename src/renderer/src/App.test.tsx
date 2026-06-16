@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { App } from './App';
-import { sampleConcertEvent, samplePurchaseIntent } from '../../shared/sampleData';
+import { sampleConcertEvent, sampleConcertEvents, samplePurchaseIntent } from '../../shared/sampleData';
 
 beforeEach(() => {
   window.concertTicket = {
@@ -9,7 +9,7 @@ beforeEach(() => {
     async getDashboard() {
       return {
         artists: [],
-        events: [sampleConcertEvent],
+        events: sampleConcertEvents,
         intents: [samplePurchaseIntent],
       };
     },
@@ -47,14 +47,18 @@ describe('App', () => {
     expect(screen.getByText('运行控制台')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '启动模拟流程' })).toBeInTheDocument();
 
-    expect(screen.getAllByText('上海体育场').length).toBeGreaterThan(1);
-    expect(screen.getAllByText('杭州奥体中心体育场').length).toBeGreaterThan(1);
-    expect(screen.getAllByText('上海 周六场').length).toBeGreaterThan(1);
-    expect(screen.getAllByText('杭州 周六场').length).toBeGreaterThan(1);
-    expect(screen.getAllByText('980 元').length).toBeGreaterThan(1);
-    expect(screen.getByText('余 8 张')).toBeInTheDocument();
+    expect(screen.queryByText('杭州 5月15日场')).not.toBeInTheDocument();
+    expect(screen.getByText('太原 7月4日场')).toBeInTheDocument();
+    expect(screen.getByText('南昌 7月11日场')).toBeInTheDocument();
+    expect(screen.getAllByText('东安湖体育公园主体育场').length).toBeGreaterThan(1);
+    expect(screen.getByText('成都 7月19日场')).toBeInTheDocument();
+    expect(screen.getByText('成都 7月20日场')).toBeInTheDocument();
+    expect(screen.getAllByText('490-1690 元').length).toBeGreaterThan(1);
+    expect(screen.getAllByText('平台实时为准').length).toBeGreaterThan(1);
+    expect(screen.queryByText('余 8 张')).not.toBeInTheDocument();
+    expect(screen.getByText('数据来源：官方巡演页种子数据；票价和库存以大麦/猫眼实时页面为准。')).toBeInTheDocument();
 
     const pageText = document.body.textContent ?? '';
-    expect(pageText.indexOf('上海 周六场')).toBeLessThan(pageText.indexOf('杭州 周六场'));
+    expect(pageText.indexOf('太原 7月4日场')).toBeLessThan(pageText.indexOf('成都 7月19日场'));
   });
 });

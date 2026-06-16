@@ -43,6 +43,84 @@ export const sampleConcertEvent: ConcertEvent = {
   ],
 };
 
+const platformStatusTier = {
+  price: 0,
+  available: true,
+  remainingQuantity: 0,
+};
+
+export const jolinPleasureOfficialSeedEvent: ConcertEvent = {
+  id: 'event-jolin-pleasure-2026-official-seed',
+  artistId: sampleArtist.id,
+  artistNames: sampleArtist.names,
+  city: '多城',
+  venue: '官方巡演页种子数据',
+  date: '2026-05-15',
+  saleTime: '2026-06-16T17:31:00+08:00',
+  platform: 'damai',
+  ticketUrl: 'https://detail.damai.cn/item.htm?id=1023079779711',
+  sessions: [
+    {
+      id: 'session-hangzhou-2026-05-15',
+      label: '杭州 5月15日场',
+      date: '2026-05-15',
+      city: '杭州',
+      venue: '杭州奥体中心体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-hangzhou-0515-live', label: '以平台实时页面为准' }],
+    },
+    {
+      id: 'session-hangzhou-2026-05-16',
+      label: '杭州 5月16日场',
+      date: '2026-05-16',
+      city: '杭州',
+      venue: '杭州奥体中心体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-hangzhou-0516-live', label: '以平台实时页面为准' }],
+    },
+    {
+      id: 'session-hangzhou-2026-05-17',
+      label: '杭州 5月17日场',
+      date: '2026-05-17',
+      city: '杭州',
+      venue: '杭州奥体中心体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-hangzhou-0517-live', label: '以平台实时页面为准' }],
+    },
+    {
+      id: 'session-taiyuan-2026-07-04',
+      label: '太原 7月4日场',
+      date: '2026-07-04',
+      city: '太原',
+      venue: '山西体育中心体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-taiyuan-0704-live', label: '以平台实时页面为准' }],
+    },
+    {
+      id: 'session-nanchang-2026-07-11',
+      label: '南昌 7月11日场',
+      date: '2026-07-11',
+      city: '南昌',
+      venue: '南昌国际体育中心体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-nanchang-0711-live', label: '以平台实时页面为准' }],
+    },
+    {
+      id: 'session-chengdu-2026-07-19',
+      label: '成都 7月19日场',
+      date: '2026-07-19',
+      city: '成都',
+      venue: '东安湖体育公园主体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-chengdu-0719-range', label: '490-1690 元' }],
+    },
+    {
+      id: 'session-chengdu-2026-07-20',
+      label: '成都 7月20日场',
+      date: '2026-07-20',
+      city: '成都',
+      venue: '东安湖体育公园主体育场',
+      ticketTiers: [{ ...platformStatusTier, id: 'tier-chengdu-0720-range', label: '490-1690 元' }],
+    },
+  ],
+};
+
+export const sampleConcertEvents: ConcertEvent[] = [jolinPleasureOfficialSeedEvent];
+
 export const samplePurchaseIntent: PurchaseIntent = {
   id: 'intent-jolin-fast-two',
   artistKeywords: ['蔡依林', 'Jolin Tsai'],

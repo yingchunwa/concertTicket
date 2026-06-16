@@ -140,9 +140,15 @@ p {
 }
 
 .search-hint,
-.empty-state {
+.empty-state,
+.source-note {
   color: #5d6b82;
   margin-bottom: 0;
+}
+
+.source-note {
+  margin-bottom: 12px;
+  font-size: 13px;
 }
 
 .panel-wide {

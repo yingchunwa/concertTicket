@@ -16,7 +16,8 @@ interface EventOption {
   platform: PlatformId;
   ticketTierLabel: string;
   price: number;
-  remainingQuantity: number;
+  priceLabel: string;
+  statusText: string;
 }
 
 const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
@@ -41,23 +42,29 @@ function formatDateTime(value: string): string {
 }
 
 export function buildEventOptions(events: ConcertEvent[]): EventOption[] {
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+
   return events
     .flatMap((event) =>
-      event.sessions.flatMap((session) =>
-        session.ticketTiers.map((tier) => ({
-          id: `${event.id}-${session.id}-${tier.id}`,
-          artistName: event.artistNames[0] ?? '',
-          city: session.city,
-          venue: session.venue ?? event.venue,
-          sessionLabel: session.label,
-          performanceDate: session.date,
-          saleTime: event.saleTime,
-          platform: event.platform,
-          ticketTierLabel: tier.label,
-          price: tier.price,
-          remainingQuantity: tier.remainingQuantity,
-        })),
-      ),
+      event.sessions
+        .filter((session) => new Date(`${session.date}T00:00:00+08:00`).getTime() >= todayStart)
+        .flatMap((session) =>
+          session.ticketTiers.map((tier) => ({
+            id: `${event.id}-${session.id}-${tier.id}`,
+            artistName: event.artistNames[0] ?? '',
+            city: session.city,
+            venue: session.venue ?? event.venue,
+            sessionLabel: session.label,
+            performanceDate: session.date,
+            saleTime: event.saleTime,
+            platform: event.platform,
+            ticketTierLabel: tier.label,
+            price: tier.price,
+            priceLabel: tier.price > 0 ? `${tier.price} 元` : tier.label,
+            statusText: '平台实时为准',
+          })),
+        ),
     )
     .sort((left, right) => {
       const dateDelta = new Date(left.performanceDate).getTime() - new Date(right.performanceDate).getTime();
@@ -83,6 +90,7 @@ export function EventOptions({ events }: EventOptionsProps): ReactElement {
         <p className="empty-state">暂时没有匹配的演出选项。</p>
       ) : (
         <div className="option-table-wrap">
+          <p className="source-note">数据来源：官方巡演页种子数据；票价和库存以大麦/猫眼实时页面为准。</p>
           <table className="option-table">
             <thead>
               <tr>
@@ -90,8 +98,8 @@ export function EventOptions({ events }: EventOptionsProps): ReactElement {
                 <th>开票时间</th>
                 <th>城市/场馆</th>
                 <th>场次</th>
-                <th>票档</th>
-                <th>余票</th>
+                <th>票价/票档</th>
+                <th>状态</th>
               </tr>
             </thead>
             <tbody>
@@ -104,8 +112,8 @@ export function EventOptions({ events }: EventOptionsProps): ReactElement {
                     <span>{option.venue}</span>
                   </td>
                   <td>{option.sessionLabel}</td>
-                  <td>{option.price} 元</td>
-                  <td>余 {option.remainingQuantity} 张</td>
+                  <td>{option.priceLabel}</td>
+                  <td>{option.statusText}</td>
                 </tr>
               ))}
             </tbody>
